@@ -41,7 +41,9 @@ permissions:
 jobs:
   e2e:
     name: Dogfood suite + upload to Qualflare
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: on ubuntu-26.04 every WebdriverIO worker died at start with
+    # `write EINVAL` from child_process, before any spec ran.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
