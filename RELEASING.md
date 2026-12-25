@@ -21,6 +21,13 @@
 Publishing needs the `NPM_TOKEN` repository secret. A local `npm publish` fails
 by design: `publishConfig.provenance` requires the CI's OIDC token.
 
+## The component list
+
+The release workflow writes a list of the libraries that ship with the version. Nothing is published
+if that fails. Afterwards it puts the list (`*.cdx.json`) on the GitHub release, and creates that
+release from this version's part of `CHANGELOG.md` if there is none yet. So don't run
+`gh release create` by hand; change the notes with `gh release edit vX.Y.Z --notes-file <file>`.
+
 ## Before 1.0.0
 
 - [ ] A live upload has been checked in the Qualflare UI, not just the report
